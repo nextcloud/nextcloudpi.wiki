@@ -164,7 +164,7 @@ Automatic btrfs snapshots sync to external drive or location
 Manual btrfs snapshots
 
 ## nc-snapshot-restore
-Manual restore a btrfs snapshot (coming shortly with upcoming update from current 1.6.3)
+Manual restore a btrfs snapshot 
 
 ---------------------------------------------------
 # CONFIG
@@ -506,4 +506,4 @@ Perform a manual update of NextClouPi.
 ------------------------------------------------------
 
 ## Configuration Reference Document Version  
-Feb 17th 2019 up to date with v.1.6.3
+Feb 23rd 2019 up to date with v.1.8.1
