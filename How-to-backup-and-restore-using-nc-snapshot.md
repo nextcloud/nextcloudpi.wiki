@@ -67,7 +67,11 @@ This is for backing up your NC -configurations and for your NC -database. Schedu
 
 2. Restore your nextcloud configurations and database from data less backup by using NCP function nc-restore.
 
-3. Restore your ncdata -directory from snapshots inside your backup drive
+3. Restore by using NCP build in app nc-restore-snapshot (if you have NCP v. 1.7.0 or later).
+
+**OR** Do it manually by executing steps 3.b and 4.
+
+3. b Restore your ncdata -directory from snapshots inside your backup drive
 
 To restore inside backup drive:
 ```
@@ -75,7 +79,7 @@ To restore inside backup drive:
 ```
 >**NOTE**: like explained above the snapshots logs are linked to the hidden data on your NextcloudHDD2 so you have to restore from snapshots to inside the backup-drive not to the new replacement drive that replaces NextcloudHDD1.
 
-4. Copy the just restored data -directory to the new replacement drive the new NextcloudHDD1, by these steps
+4. a Copy the just restored data -directory to the new replacement drive the new NextcloudHDD1, by these steps
 
 >**NOTE**: Now when you have already running Nextcloud instance so for manual alterations you have to also manually switch maintenance mode on and off.
 
@@ -89,13 +93,14 @@ btrfs subvolume delete /media/NextcloudHDD1/ncdata
 ```
 Copy manually the just restored **data -directory** (one version) from the NextcloudHDD2 to NextcloudHDD1
   
-OR
+**OR**
 
-You can also use btrfs-sync **to copy** the **snapshots** (all versions) from NextcloudHDD2 to NextcloudHDD1
+4. b You can also use btrfs-sync **to copy** the **snapshots** (all versions) from NextcloudHDD2 to NextcloudHDD1
 
 ```
  btrfs-sync /media/NextcloudHDD2/.snapshots /media/NextcloudHDD1/snapshots
 ```
+And then restore the desired snapshot inside your primary drive by described on step 3. but editing the directory to match "NextcloudHDD1" insted of "NextcloudHDD2"
 
 Turn the maintenance mode off:
 
@@ -103,4 +108,4 @@ Turn the maintenance mode off:
  ncc maintenance:mode –off
 ```
 
-Make the Nextcloud instance aware of the restored data files by running the ncp-app `nc-scan`.
+5. Make the Nextcloud instance aware of the restored data files by running the ncp-app `nc-scan`.
