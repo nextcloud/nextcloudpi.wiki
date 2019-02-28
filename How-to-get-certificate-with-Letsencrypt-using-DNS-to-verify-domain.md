@@ -14,8 +14,8 @@ SSLCertificateFile      /etc/letsencrypt/live/yourNCP.domain.tld/fullchain.pem
 SSLCertificateKeyFile	/etc/letsencrypt/keys/0000_key-certbot.pem
 1. `sudo nano /var/www/nextcloud/config/config.php`
 Edit config.php trusted_domains array by replacing the localhost in 0 => 'localhost' with yourNCP.domain.tld:port 
-1. `sudo service php7.0-fpm restart`
-To restart php7.0-fpm
+1. `sudo service php7.2-fpm restart`
+To restart php7.2-fpm
 1. `sudo service apache2 restart`
 To restart apache2
 
